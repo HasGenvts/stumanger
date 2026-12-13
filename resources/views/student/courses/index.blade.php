@@ -24,7 +24,7 @@
                 <div class="actions">
                     @if(in_array($course->id, $enrolledIds, true))
                         <span class="badge student">已选</span>
-                        <form method="POST" action="{{ route('student.courses.unenroll', $course) }}"
+                        <form novalidate method="POST" action="{{ route('student.courses.unenroll', $course) }}"
                               onsubmit="return armConfirm(this.querySelector('button'));">
                             @csrf
                             @method('DELETE')
@@ -32,7 +32,7 @@
                                     data-arm-label="确认退选？">退选</button>
                         </form>
                     @else
-                        <form method="POST" action="{{ route('student.courses.enroll', $course) }}">
+                        <form novalidate method="POST" action="{{ route('student.courses.enroll', $course) }}">
                             @csrf
                             <button class="btn btn-sm btn-primary" type="submit">选这门课</button>
                         </form>

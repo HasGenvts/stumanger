@@ -9,7 +9,7 @@
     </section>
 
     <div class="glass card">
-        <form method="POST" action="{{ route('admin.courses.store') }}">
+        <form novalidate method="POST" action="{{ route('admin.courses.store') }}">
             @csrf
             @include('admin.courses.form', ['submitText' => '创建课程'])
         </form>

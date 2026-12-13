@@ -10,7 +10,7 @@
         <div class="alert alert-err">{{ $errors->first() }}</div>
     @endif
 
-    <form class="form" method="POST" action="{{ route('login.attempt') }}">
+    <form novalidate class="form" method="POST" action="{{ route('login.attempt') }}">
         @csrf
 
         <div class="field">

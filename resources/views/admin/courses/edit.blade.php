@@ -9,7 +9,7 @@
     </section>
 
     <div class="glass card">
-        <form method="POST" action="{{ route('admin.courses.update', $course) }}">
+        <form novalidate method="POST" action="{{ route('admin.courses.update', $course) }}">
             @csrf
             @method('PUT')
             @include('admin.courses.form', ['submitText' => '保存修改'])

@@ -16,7 +16,7 @@
         </div>
     @endif
 
-    <form class="form" method="POST" action="{{ route('register.store') }}">
+    <form novalidate class="form" method="POST" action="{{ route('register.store') }}">
         @csrf
 
         <div class="field">

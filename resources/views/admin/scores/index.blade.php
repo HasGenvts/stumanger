@@ -9,7 +9,7 @@
     </section>
 
     <div class="glass card">
-        <form method="GET" action="{{ route('admin.scores.index') }}" style="display:flex;gap:12px;align-items:end;margin-bottom:18px;flex-wrap:wrap;">
+        <form novalidate method="GET" action="{{ route('admin.scores.index') }}" style="display:flex;gap:12px;align-items:end;margin-bottom:18px;flex-wrap:wrap;">
             <div class="field" style="min-width:220px;">
                 <label for="course_id">按课程筛选</label>
                 <select class="input" id="course_id" name="course_id">

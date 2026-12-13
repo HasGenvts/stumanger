@@ -34,7 +34,11 @@ class ScoreController extends Controller
         $enrollment->fill($request->validated());
         $enrollment->recalculate();
 
-        return back()->with('status', $enrollment->student->name . ' 的成绩已保存，总评 ' . $enrollment->total_score);
+        $summary = $enrollment->total_score === null
+            ? '总评待补全（四项成绩都填好才会计算）'
+            : '总评 ' . $enrollment->total_score;
+
+        return back()->with('status', $enrollment->student->name . ' 的成绩已保存，' . $summary);
     }
 
     private function ensureOwns(Request $request, Course $course): void

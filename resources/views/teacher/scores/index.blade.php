@@ -21,27 +21,35 @@
                 </thead>
                 <tbody>
                 @forelse($enrollments as $item)
+                    @php($formId = 'score-form-' . $item->id)
                     <tr>
                         <td>{{ $item->student?->name }}</td>
                         <td class="num muted">{{ $item->student?->student_no ?: '—' }}</td>
-                        <td colspan="4">
-                            <form method="POST" action="{{ route('teacher.scores.update', [$course, $item]) }}"
-                                  style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                                @csrf
-                                @method('PUT')
-                                <input class="input input-score" name="usual_score" type="number" step="0.01" min="0" max="100"
-                                       value="{{ $item->usual_score }}" placeholder="平时" aria-label="平时成绩">
-                                <input class="input input-score" name="midterm_score" type="number" step="0.01" min="0" max="100"
-                                       value="{{ $item->midterm_score }}" placeholder="期中" aria-label="期中成绩">
-                                <input class="input input-score" name="lab_score" type="number" step="0.01" min="0" max="100"
-                                       value="{{ $item->lab_score }}" placeholder="实验" aria-label="实验成绩">
-                                <input class="input input-score" name="final_score" type="number" step="0.01" min="0" max="100"
-                                       value="{{ $item->final_score }}" placeholder="期末" aria-label="期末成绩">
+                        {{-- 每个输入框通过 form 属性关联到同一行的表单，避免 form 跨 td 的非法结构 --}}
+                        <td>
+                            <input form="{{ $formId }}" class="input input-score" name="usual_score" type="number" step="0.01" min="0" max="100"
+                                   value="{{ $item->usual_score }}" placeholder="平时" aria-label="平时成绩">
                         </td>
-                        <td class="num {{ $item->total_score !== null ? 'total' : 'muted' }}">
+                        <td>
+                            <input form="{{ $formId }}" class="input input-score" name="midterm_score" type="number" step="0.01" min="0" max="100"
+                                   value="{{ $item->midterm_score }}" placeholder="期中" aria-label="期中成绩">
+                        </td>
+                        <td>
+                            <input form="{{ $formId }}" class="input input-score" name="lab_score" type="number" step="0.01" min="0" max="100"
+                                   value="{{ $item->lab_score }}" placeholder="实验" aria-label="实验成绩">
+                        </td>
+                        <td>
+                            <input form="{{ $formId }}" class="input input-score" name="final_score" type="number" step="0.01" min="0" max="100"
+                                   value="{{ $item->final_score }}" placeholder="期末" aria-label="期末成绩">
+                        </td>
+                        <td class="num {{ $item->total_score !== null ? 'total' : 'muted' }}" data-total>
                             {{ $item->total_score ?? '未录入' }}
                         </td>
                         <td style="text-align:right;">
+                            <form id="{{ $formId }}" method="POST"
+                                  action="{{ route('teacher.scores.update', [$course, $item]) }}" novalidate>
+                                @csrf
+                                @method('PUT')
                                 <button class="btn btn-sm btn-primary" type="submit">保存</button>
                             </form>
                         </td>

@@ -9,7 +9,7 @@
     </section>
 
     <div class="glass card">
-        <form method="POST" action="{{ route('admin.weights.update', $course) }}" class="form">
+        <form novalidate method="POST" action="{{ route('admin.weights.update', $course) }}" class="form">
             @csrf
             @method('PUT')
 

@@ -40,7 +40,7 @@
                             <span class="muted"> · </span>
                             <a class="btn-link" href="{{ route('admin.courses.edit', $course) }}">编辑</a>
                             <span class="muted"> · </span>
-                            <form method="POST" action="{{ route('admin.courses.destroy', $course) }}" style="display:inline;"
+                            <form novalidate method="POST" action="{{ route('admin.courses.destroy', $course) }}" style="display:inline;"
                                   onsubmit="return armConfirm(this.querySelector('button'));">
                                 @csrf
                                 @method('DELETE')

@@ -23,9 +23,8 @@ class ScoreRequest extends FormRequest
 
     public function messages(): array
     {
-        return [
-            '*.numeric' => '成绩必须是数字',
-            '*.between' => '成绩必须在 0 到 100 之间',
-        ];
+        // 交给 lang/zh_CN/validation.php 统一生成中文文案，
+        // 字段名由 attributes 映射（平时成绩 / 期中成绩 / 实验成绩 / 期末成绩）
+        return [];
     }
 }
