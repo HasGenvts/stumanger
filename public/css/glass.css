@@ -362,3 +362,17 @@ select.input option { background: #131a2c; color: #fff; }
     .page { padding: 16px 14px 60px; }
     .table th, .table td { padding: 10px; }
 }
+
+/* 二次点击确认：按钮进入待确认状态时的高亮 */
+.btn.is-armed,
+.btn-link.is-armed {
+    border-color: rgba(255, 122, 144, 0.9) !important;
+    background: rgba(255, 122, 144, 0.24) !important;
+    color: #ffe1e6 !important;
+    animation: arm-pulse 1s ease-in-out infinite;
+}
+
+@keyframes arm-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 122, 144, 0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(255, 122, 144, 0); }
+}

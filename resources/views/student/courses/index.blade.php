@@ -25,10 +25,11 @@
                     @if(in_array($course->id, $enrolledIds, true))
                         <span class="badge student">已选</span>
                         <form method="POST" action="{{ route('student.courses.unenroll', $course) }}"
-                              onsubmit="return confirm('确定退选「{{ $course->name }}」？');">
+                              onsubmit="return armConfirm(this.querySelector('button'));">
                             @csrf
                             @method('DELETE')
-                            <button class="btn btn-sm btn-danger" type="submit">退选</button>
+                            <button class="btn btn-sm btn-danger" type="submit"
+                                    data-arm-label="确认退选？">退选</button>
                         </form>
                     @else
                         <form method="POST" action="{{ route('student.courses.enroll', $course) }}">

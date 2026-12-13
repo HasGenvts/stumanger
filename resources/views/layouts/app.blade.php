@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', '学生成绩管理系统')</title>
-    <link rel="stylesheet" href="{{ asset('css/glass.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/glass.css') }}?v={{ filemtime(public_path('css/glass.css')) }}">
 </head>
 <body>
 @php($user = auth()->user())
@@ -53,5 +53,39 @@
 
     @yield('content')
 </main>
+
+<script>
+    /**
+     * 二次点击确认：第一次点击把按钮变成"再点一次确认"，4 秒内再点才真正提交。
+     * 不使用 window.confirm，避免原生弹窗阻塞页面渲染（远程桌面/内嵌浏览器里尤其明显）。
+     */
+    window.armConfirm = function (btn) {
+        if (!btn) {
+            return true;
+        }
+
+        if (btn.dataset.armed === '1') {
+            btn.dataset.armed = '0';
+            return true; // 放行，表单真正提交
+        }
+
+        if (btn.dataset.timer) {
+            clearTimeout(Number(btn.dataset.timer));
+        }
+
+        btn.dataset.armed = '1';
+        btn.dataset.original = btn.textContent;
+        btn.textContent = btn.dataset.armLabel || '再点一次确认';
+        btn.classList.add('is-armed');
+
+        btn.dataset.timer = setTimeout(function () {
+            btn.dataset.armed = '0';
+            btn.textContent = btn.dataset.original;
+            btn.classList.remove('is-armed');
+        }, 4000);
+
+        return false;
+    };
+</script>
 </body>
 </html>

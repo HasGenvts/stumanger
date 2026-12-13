@@ -41,10 +41,11 @@
                             <a class="btn-link" href="{{ route('admin.courses.edit', $course) }}">编辑</a>
                             <span class="muted"> · </span>
                             <form method="POST" action="{{ route('admin.courses.destroy', $course) }}" style="display:inline;"
-                                  onsubmit="return confirm('删除课程「{{ $course->name }}」及其所有选课记录？该操作不可恢复。');">
+                                  onsubmit="return armConfirm(this.querySelector('button'));">
                                 @csrf
                                 @method('DELETE')
-                                <button class="btn-link" style="color:var(--danger);" type="submit">删除</button>
+                                <button class="btn-link" style="color:var(--danger);" type="submit"
+                                        data-arm-label="确认删除？">删除</button>
                             </form>
                         </td>
                     </tr>

@@ -115,4 +115,17 @@ class StudentEnrollmentTest extends TestCase
             ->assertSee('已选课程')
             ->assertSee('退选');
     }
+
+    public function test_unenroll_uses_inline_confirm_instead_of_native_dialog(): void
+    {
+        // 原生 window.confirm 在远程桌面/内嵌浏览器里会阻塞页面渲染，退选必须走二次点击确认
+        $student = $this->student();
+        $course = Course::factory()->create();
+        Enrollment::factory()->create(['course_id' => $course->id, 'student_id' => $student->id]);
+
+        $this->actingAs($student)->get('/student/courses')
+            ->assertOk()
+            ->assertSee('data-arm-label', false)
+            ->assertDontSee("return confirm(", false);
+    }
 }
