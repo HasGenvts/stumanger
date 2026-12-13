@@ -149,4 +149,14 @@ class CourseManagementTest extends TestCase
             ->assertOk()
             ->assertSee('计算机网络');
     }
+
+    public function test_course_list_renders_pagination_when_many_courses(): void
+    {
+        // 超过一页（15 条）才会渲染分页组件，防止分页视图缺失这类回归
+        Course::factory()->count(18)->create();
+
+        $this->actingAs($this->admin())->get('/admin/courses')
+            ->assertOk()
+            ->assertSee('下一页');
+    }
 }
