@@ -232,3 +232,8 @@ tests/                       单元测试与功能测试
 - 子导航：15 个页签改 `auto-fit` 网格三行对齐；`.hero .stat` 统一加玻璃底
 - 学生评教：四维打分从下拉改为 1–5 分段按钮（`.seg`）
 - 修 bug：培养方案学分回填误读 `ruleMap()[$cat]['min_credits']`（实际是数字），导致输入框全 0、提交会把学分清零
+
+**CI 恢复（2026-12-19 补丁 2）**
+
+- `.github/workflows/ci.yml` 重新回到仓库：push / PR 到 `master` 自动跑 PHP 8.4 + `composer install` + `php artisan test`
+- 之前因 gh CLI token 只有 `repo/read:org/gist`、缺 `workflow` scope 被 GitHub 拒收，已通过 `gh auth refresh -s workflow` 补授权后恢复
