@@ -244,3 +244,9 @@ tests/                       单元测试与功能测试
 
 - 标题下加三个徽章：`CI`（GitHub Actions 实时状态，指向 ci.yml 运行记录）、`PHP 8.4`、`Laravel 13`
 - 徽章图片走 GitHub 的 `badge.svg` 与 shields.io，会随每次 master 的构建结果自动变色（绿 = 通过，红 = 失败）
+
+**迁移命名统一（2026-12-19 补丁 4）**
+
+- 12 个迁移文件统一为 `2026_12_19_0000NN_` 连续编号，执行顺序与原来完全一致（cache → jobs → roles → users → courses → score_weights → enrollments → semesters → course_offerings → add_offering → grading → academic_operations）
+- 此前 7 个用骨架默认占位前缀 `0001_01_01_0000xx`、5 个用真实日期，风格不一致，现统一
+- 改名后已 `migrate:fresh --seed` 重建演示库，`migrate:status` 12 条全部 Ran，测试 112 passed / 329 assertions
