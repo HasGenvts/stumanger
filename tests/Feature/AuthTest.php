@@ -18,9 +18,10 @@ class AuthTest extends TestCase
             ->assertSee('登录');
     }
 
-    public function test_register_page_is_accessible(): void
+    public function test_registration_is_closed(): void
     {
-        $this->get('/register')->assertOk()->assertSee('注册');
+        // 学生自助注册已下线，账号只能由教务创建
+        $this->get('/register')->assertNotFound();
     }
 
     public function test_admin_is_redirected_to_admin_dashboard(): void
@@ -103,68 +104,37 @@ class AuthTest extends TestCase
         $this->actingAs($user)->get('/login')->assertRedirect();
     }
 
-    public function test_registration_creates_student_and_logs_in(): void
+    public function test_account_locks_after_five_failed_attempts(): void
     {
-        $response = $this->post('/register', [
-            'username' => 'newbie',
-            'name' => '新同学',
-            'student_no' => '2024001',
-            'class_name' => '软件工程1班',
-            'password' => 'password123',
-            'password_confirmation' => 'password123',
+        $user = User::factory()->student()->create(['username' => 'locked', 'password' => 'secret123']);
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->post('/login', ['username' => 'locked', 'password' => 'wrong']);
+        }
+
+        $this->assertTrue($user->fresh()->isLocked());
+        $this->assertGuest();
+
+        // 锁定期内即使密码正确也进不去（换 IP 绕过节流，只看账号锁定本身）
+        $this->withServerVariables(['REMOTE_ADDR' => '10.0.0.9'])
+            ->post('/login', ['username' => 'locked', 'password' => 'secret123'])
+            ->assertSessionHasErrors('username');
+
+        $this->assertGuest();
+    }
+
+    public function test_inactive_account_cannot_login(): void
+    {
+        User::factory()->student()->create([
+            'username' => 'disabled',
+            'password' => 'secret123',
+            'is_active' => false,
         ]);
 
-        $response->assertRedirect(route('student.dashboard'));
+        $this->post('/login', ['username' => 'disabled', 'password' => 'secret123'])
+            ->assertSessionHasErrors('username');
 
-        $user = User::where('username', 'newbie')->firstOrFail();
-        $this->assertTrue($user->isStudent());
-        $this->assertFalse($user->isAdmin());
-        $this->assertAuthenticatedAs($user);
-    }
-
-    public function test_registration_cannot_grant_admin_role(): void
-    {
-        $this->post('/register', [
-            'username' => 'sneaky',
-            'name' => '想当管理员',
-            'password' => 'password123',
-            'password_confirmation' => 'password123',
-            'role_id' => 1,
-            'role' => 'admin',
-        ])->assertRedirect(route('student.dashboard'));
-
-        $user = User::where('username', 'sneaky')->firstOrFail();
-        $this->assertTrue($user->isStudent());
-        $this->assertFalse($user->isAdmin());
-    }
-
-    public function test_registration_rejects_duplicate_username(): void
-    {
-        User::factory()->student()->create(['username' => 'taken']);
-
-        $this->post('/register', [
-            'username' => 'taken',
-            'name' => '重复',
-            'password' => 'password123',
-            'password_confirmation' => 'password123',
-        ])->assertSessionHasErrors('username');
-    }
-
-    public function test_registration_rejects_short_or_unconfirmed_password(): void
-    {
-        $this->post('/register', [
-            'username' => 'shorty',
-            'name' => '短密码',
-            'password' => '123',
-            'password_confirmation' => '123',
-        ])->assertSessionHasErrors('password');
-
-        $this->post('/register', [
-            'username' => 'mismatch',
-            'name' => '不一致',
-            'password' => 'password123',
-            'password_confirmation' => 'password456',
-        ])->assertSessionHasErrors('password');
+        $this->assertGuest();
     }
 
     public function test_root_redirects_to_dashboard(): void

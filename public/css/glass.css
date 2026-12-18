@@ -376,3 +376,202 @@ select.input option { background: #131a2c; color: #fff; }
     0%, 100% { box-shadow: 0 0 0 0 rgba(255, 122, 144, 0.4); }
     50% { box-shadow: 0 0 0 6px rgba(255, 122, 144, 0); }
 }
+
+/* ============================================================
+   二期 / 三期新增组件
+   ============================================================ */
+
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-auto { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+
+/* 分段切换（学期选择） */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.tabs a {
+    padding: 8px 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    color: var(--muted);
+    font-size: 13.5px;
+}
+.tabs a:hover { color: #fff; background: rgba(255,255,255,0.12); }
+.tabs a.active { color: #fff; background: rgba(255,255,255,0.20); border-color: rgba(255,255,255,0.32); }
+
+/* 小标签 */
+.chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 8px; font-size: 12px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+    color: rgba(255,255,255,0.80);
+}
+.chip.ok { background: rgba(110,231,183,0.14); border-color: rgba(110,231,183,0.36); color: #c8ffe9; }
+.chip.warn { background: rgba(255,214,102,0.14); border-color: rgba(255,214,102,0.38); color: #ffeebf; }
+.chip.danger { background: rgba(255,122,144,0.14); border-color: rgba(255,122,144,0.38); color: #ffd7de; }
+.chip.info { background: rgba(124,208,255,0.14); border-color: rgba(124,208,255,0.38); color: #d3f1ff; }
+
+/* 工具条 */
+.toolbar {
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end;
+    margin-bottom: 18px;
+}
+.toolbar .field { gap: 6px; min-width: 150px; }
+.toolbar .field > label { font-size: 12px; }
+.toolbar .spacer { flex: 1; }
+
+/* 横向进度 + 分段统计条 */
+.progress { display: flex; align-items: center; gap: 10px; }
+.progress .bar { flex: 1; }
+
+/* 纯 CSS 柱状图：用高度百分比画分数段分布 */
+.chart { display: flex; align-items: flex-end; gap: 14px; height: 170px; padding-top: 10px; }
+.chart .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
+.chart .col .bar-v {
+    width: 100%; max-width: 64px; border-radius: 10px 10px 4px 4px;
+    background: linear-gradient(180deg, rgba(121,208,255,0.95), rgba(178,141,255,0.75));
+    min-height: 3px; position: relative;
+}
+.chart .col .bar-v span {
+    position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+    font-size: 12px; color: var(--muted);
+}
+.chart .col .cap { font-size: 12px; color: var(--muted); }
+
+/* 课表 */
+.timetable { width: 100%; border-collapse: separate; border-spacing: 6px; font-size: 12.5px; }
+.timetable th { color: var(--muted); font-weight: 500; padding: 8px 6px; font-size: 12px; }
+.timetable td { vertical-align: top; padding: 0; }
+.timetable .cell {
+    min-height: 54px; height: 100%; padding: 8px 9px; border-radius: 12px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+}
+.timetable .cell.filled {
+    background: linear-gradient(150deg, rgba(121,208,255,0.22), rgba(178,141,255,0.18));
+    border-color: rgba(255,255,255,0.26);
+}
+.timetable .cell .cn { font-weight: 600; font-size: 13px; }
+.timetable .cell .cm { color: var(--muted); font-size: 11.5px; margin-top: 4px; }
+.timetable .period { color: var(--muted); font-size: 11.5px; text-align: right; padding-right: 8px; white-space: nowrap; }
+
+/* 公告条 */
+.banner {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 14px 18px; border-radius: 16px; margin-bottom: 12px;
+    background: rgba(124,208,255,0.10); border: 1px solid rgba(124,208,255,0.28);
+}
+.banner.pinned { background: rgba(255,214,102,0.10); border-color: rgba(255,214,102,0.32); }
+.banner .bt { font-weight: 600; margin-bottom: 4px; }
+.banner .bb { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+
+/* 权限矩阵 */
+.matrix { width: 100%; border-collapse: collapse; font-size: 13px; }
+.matrix th, .matrix td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
+.matrix th { color: var(--muted); font-size: 12px; }
+.matrix td.c { text-align: center; }
+.matrix input[type=checkbox] { width: 16px; height: 16px; accent-color: #79d0ff; }
+
+/* 两栏 */
+.split { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; align-items: start; }
+
+/* 行内小表单 */
+.inline-form { display: inline-flex; gap: 8px; align-items: center; margin: 0; }
+.input-note { max-width: 180px; padding: 7px 10px; font-size: 13px; }
+
+/* 空状态 */
+.empty { padding: 34px 16px; text-align: center; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 980px) {
+    .split { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 680px) {
+    .grid-4 { grid-template-columns: 1fr; }
+    .timetable { font-size: 11px; }
+    .timetable .cell { min-height: 40px; padding: 6px; }
+}
+
+/* 打印（成绩单 PDF 走同一个页面） */
+@media print {
+    body { background: #fff !important; color: #111; }
+    .topbar, .no-print { display: none !important; }
+    .page { max-width: none; padding: 0; }
+    .glass { background: #fff; border: 1px solid #ddd; box-shadow: none; backdrop-filter: none; }
+    .table th, .table td { border-color: #ddd; color: #111; }
+    .table th { color: #555; }
+    a { color: #111; }
+}
+
+/* ============================================================
+   五期 UI 修正：表单单行、窄栏换行、徽章不折行
+   ============================================================ */
+.chip, .badge, .btn { white-space: nowrap; }
+.btn { flex: 0 0 auto; }
+
+.toolbar .input, .toolbar select.input { width: auto; flex: 1 1 170px; min-width: 0; }
+.toolbar .input[style*="max-width"] { flex: 0 0 auto; }
+.hero .toolbar .input { max-width: 420px; }
+
+.banner { flex-wrap: wrap; align-items: center; }
+.banner > * { min-width: 0; }
+.split > * { min-width: 0; }
+
+.field-grid {
+    display: grid; gap: 10px; align-items: end;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+.field-grid .field { gap: 5px; }
+.field-grid .input { width: 100%; }
+
+.ops-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; }
+.ops-nav .chip { justify-content: center; padding: 8px 6px; font-size: 12.5px; }
+
+/* 块级信息卡（替代 flex 的 banner 用于纵向内容） */
+.panel {
+    padding: 14px 16px; border-radius: 16px; margin-bottom: 10px;
+    background: rgba(124, 208, 255, 0.08);
+    border: 1px solid rgba(124, 208, 255, 0.22);
+}
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.panel-title { font-weight: 600; font-size: 14.5px; }
+.panel-meta { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+.panel-body { margin-top: 8px; }
+
+.qa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 6px 10px; font-size: 12.5px; color: var(--muted); }
+.qa-grid b { color: var(--text); font-weight: 600; }
+
+.hero .stat { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 14px 16px; }
+.hero .stat .num { font-size: 24px; font-weight: 600; }
+
+/* 1–5 分打分 */
+.seg { display: flex; gap: 4px; }
+.seg label {
+    position: relative; flex: 1; text-align: center; padding: 7px 2px;
+    font-size: 12.5px; border-radius: 9px; cursor: pointer; color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05);
+}
+.seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.seg label:has(input:checked) {
+    background: linear-gradient(135deg, rgba(121,208,255,0.90), rgba(178,141,255,0.90));
+    border-color: transparent; color: #08101f; font-weight: 600;
+}
+
+/* 窄栏内的清单型列表（替代宽表格） */
+.row-list { display: grid; gap: 8px; }
+.row-list .row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 12px; font-size: 13px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);
+}
+.row-list .row .r-main { min-width: 0; }
+.row-list .row .r-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+/* 绩点表：分数段成对紧凑排列 */
+.gpa-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gpa-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; }
+.gpa-row .input { padding: 9px 12px; font-size: 13.5px; }
+@media (max-width: 680px) { .gpa-rows { grid-template-columns: 1fr; } }
+
+/* 表格默认不折断词语，长文本列加 .wrap 才换行 */
+.table th, .table td { white-space: nowrap; }
+.table td.wrap { white-space: normal; min-width: 200px; }
+.table td .muted, .table td div.muted { white-space: normal; }
+.table .toolbar { flex-wrap: nowrap; margin: 0; }

@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Enrollment;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class ScoreRequest extends FormRequest
 {
@@ -18,13 +20,15 @@ class ScoreRequest extends FormRequest
             'midterm_score' => ['nullable', 'numeric', 'between:0,100'],
             'lab_score' => ['nullable', 'numeric', 'between:0,100'],
             'final_score' => ['nullable', 'numeric', 'between:0,100'],
+            'score_note' => ['nullable', Rule::in(array_keys(Enrollment::scoreNotes()))],
+            'attempt_type' => ['nullable', Rule::in(array_keys(Enrollment::attemptTypes()))],
+            'reason' => ['nullable', 'string', 'max:200'],
         ];
     }
 
     public function messages(): array
     {
-        // 交给 lang/zh_CN/validation.php 统一生成中文文案，
-        // 字段名由 attributes 映射（平时成绩 / 期中成绩 / 实验成绩 / 期末成绩）
+        // 交给 lang/zh_CN/validation.php 统一生成中文文案
         return [];
     }
 }

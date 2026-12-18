@@ -31,8 +31,8 @@
         </div>
 
         <div class="field">
-            <label for="student_no">学号（可选）</label>
-            <input class="input" id="student_no" name="student_no" type="text" value="{{ old('student_no') }}" placeholder="如 1004">
+            <label for="student_no">学号</label>
+            <input class="input" id="student_no" name="student_no" type="text" value="{{ old('student_no') }}" placeholder="如 1004" required>
         </div>
 
         <div class="field">

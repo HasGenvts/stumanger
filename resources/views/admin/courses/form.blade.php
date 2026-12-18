@@ -6,6 +6,18 @@
     </div>
 
     <div class="field">
+        <label for="code">课程代码</label>
+        <input class="input" id="code" name="code" type="text"
+               value="{{ old('code', $course->code ?? '') }}" placeholder="如 CS301，可留空">
+    </div>
+
+    <div class="field">
+        <label for="credit">学分</label>
+        <input class="input" id="credit" name="credit" type="number" step="0.5" min="0.5" max="20"
+               value="{{ old('credit', $course->credit ?? 3) }}" required>
+    </div>
+
+    <div class="field">
         <label for="teacher_id">授课教师</label>
         <select class="input" id="teacher_id" name="teacher_id">
             <option value="">待安排</option>

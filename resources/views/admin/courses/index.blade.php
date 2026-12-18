@@ -7,7 +7,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
             <div>
                 <h1>课程管理</h1>
-                <p class="sub" style="margin:0;">维护课程、授课教师与成绩权重</p>
+                <p class="sub" style="margin:0;">{{ $semester->name }} · 维护课程主数据、本学期开课教师与成绩权重</p>
             </div>
             <a class="btn btn-primary" href="{{ route('admin.courses.create') }}">＋ 新增课程</a>
         </div>
@@ -17,7 +17,7 @@
         <div class="table-wrap">
             <table class="table">
                 <thead>
-                <tr><th>#</th><th>课程名称</th><th>授课教师</th><th>选课人数</th><th>权重（平时/期中/实验/期末）</th><th style="text-align:right;">操作</th></tr>
+                <tr><th>#</th><th>课程</th><th>学分</th><th>授课教师</th><th>选课人数</th><th>权重（平时/期中/实验/期末）</th><th style="text-align:right;">操作</th></tr>
                 </thead>
                 <tbody>
                 @forelse($courses as $course)
@@ -25,10 +25,13 @@
                         <td class="num muted">{{ $course->id }}</td>
                         <td>
                             <div>{{ $course->name }}</div>
-                            <div class="muted" style="font-size:12.5px;">{{ $course->description }}</div>
+                            <div class="muted" style="font-size:12.5px;">
+                                {{ $course->code ? $course->code . ' · ' : '' }}{{ $course->description }}
+                            </div>
                         </td>
+                        <td class="num">{{ rtrim(rtrim(number_format((float) $course->credit, 1), '0'), '.') }}</td>
                         <td>{{ $course->teacher?->name ?: '待安排' }}</td>
-                        <td class="num">{{ $course->enrollments_count }}</td>
+                        <td class="num">{{ $course->active_enrollments_count }}</td>
                         <td class="num muted" style="font-size:12.5px;">
                             {{ rtrim(rtrim(number_format($course->weightConfig()->usual, 2), '0'), '.') }} /
                             {{ rtrim(rtrim(number_format($course->weightConfig()->midterm, 2), '0'), '.') }} /
@@ -50,7 +53,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="muted">还没有课程，点击右上角新增</td></tr>
+                    <tr><td colspan="7" class="muted">还没有课程，点击右上角新增</td></tr>
                 @endforelse
                 </tbody>
             </table>

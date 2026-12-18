@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Role;
 use App\Models\User;
+use App\Support\Audit;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -24,48 +24,47 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        if (!Auth::attempt($credentials, $request->boolean('remember'))) {
+        $user = User::withTrashed()->where('username', $credentials['username'])->first();
+
+        // 账号被停用 / 删除：不暴露具体原因之外的系统信息
+        if ($user && ! $user->isActive()) {
+            Audit::record('login.failed', $user, '停用账号尝试登录', [], $user);
+
+            throw ValidationException::withMessages(['username' => '账号已被停用，请联系教务']);
+        }
+
+        if ($user && $user->isLocked()) {
             throw ValidationException::withMessages([
-                'username' => '账号或密码不正确',
+                'username' => '登录失败次数过多，账号已锁定，请 ' . $user->lockRemainingMinutes() . ' 分钟后再试',
             ]);
         }
 
+        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+            if ($user) {
+                $user->registerFailedLogin();
+            }
+
+            Audit::record('login.failed', $user, '密码错误：' . $credentials['username'], [], $user);
+
+            throw ValidationException::withMessages(['username' => '账号或密码不正确']);
+        }
+
         $request->session()->regenerate();
+        $request->user()->resetLoginSecurity();
+
+        Audit::record('login.succeeded', $request->user(), '登录成功');
+
+        if ($request->user()->must_change_password) {
+            return redirect()->route('profile.edit')->with('error', '首次登录请先修改初始密码');
+        }
 
         return redirect()->intended($request->user()->homeRoute());
     }
 
-    public function showRegister(): View
-    {
-        return view('auth.register');
-    }
-
-    public function register(Request $request): RedirectResponse
-    {
-        $data = $request->validate([
-            'username' => ['required', 'string', 'min:3', 'max:64', 'alpha_dash', 'unique:users,username'],
-            'name' => ['required', 'string', 'max:64'],
-            'student_no' => ['nullable', 'string', 'max:32'],
-            'class_name' => ['nullable', 'string', 'max:64'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
-        ]);
-
-        // 自助注册一律是学生角色，教师与管理员只能由管理员创建
-        $data['role_id'] = Role::firstOrCreate(
-            ['slug' => Role::STUDENT],
-            ['name' => '学生']
-        )->id;
-
-        $user = User::create($data);
-
-        Auth::login($user);
-        $request->session()->regenerate();
-
-        return redirect()->route('student.dashboard');
-    }
-
     public function logout(Request $request): RedirectResponse
     {
+        Audit::record('logout', $request->user(), '退出登录');
+
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

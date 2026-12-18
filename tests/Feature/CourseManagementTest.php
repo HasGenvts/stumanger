@@ -126,9 +126,10 @@ class CourseManagementTest extends TestCase
         $this->actingAs($this->admin())->delete("/admin/courses/{$course->id}")
             ->assertRedirect(route('admin.courses.index'));
 
-        $this->assertDatabaseMissing('courses', ['id' => $course->id]);
-        $this->assertDatabaseMissing('enrollments', ['course_id' => $course->id]);
-        $this->assertDatabaseMissing('score_weights', ['course_id' => $course->id]);
+        // 课程进回收站（软删除即可，选课记录随课程一起隐藏、恢复时原样回来）
+        $this->assertSoftDeleted('courses', ['id' => $course->id]);
+        $this->assertDatabaseCount('enrollments', 2);
+        $this->assertDatabaseCount('score_weights', 1);
     }
 
     public function test_non_admin_cannot_create_course(): void

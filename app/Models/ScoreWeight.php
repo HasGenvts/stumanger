@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ScoreWeight extends Model
 {
-    protected $fillable = ['course_id', 'usual', 'midterm', 'lab', 'final'];
+    protected $fillable = ['course_id', 'offering_id', 'usual', 'midterm', 'lab', 'final'];
 
     protected function casts(): array
     {
@@ -22,6 +22,11 @@ class ScoreWeight extends Model
     public function course(): BelongsTo
     {
         return $this->belongsTo(Course::class);
+    }
+
+    public function offering(): BelongsTo
+    {
+        return $this->belongsTo(CourseOffering::class);
     }
 
     /**
@@ -45,5 +50,18 @@ class ScoreWeight extends Model
     public function isBalanced(): bool
     {
         return abs(($this->usual + $this->midterm + $this->lab + $this->final) - 1.0) < 0.001;
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (self $weight) {
+            if (! $weight->offering_id && $weight->course_id) {
+                $weight->offering_id = Course::find($weight->course_id)?->currentOffering()->id;
+            }
+
+            if ($weight->offering_id && ! $weight->course_id) {
+                $weight->course_id = CourseOffering::find($weight->offering_id)?->course_id;
+            }
+        });
     }
 }

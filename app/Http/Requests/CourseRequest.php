@@ -2,9 +2,10 @@
 
 namespace App\Http\Requests;
 
-use App\Models\User;
+use App\Models\Course;
+use App\Models\Enrollment;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Validator;
+use Illuminate\Validation\Rule;
 
 class CourseRequest extends FormRequest
 {
@@ -18,7 +19,15 @@ class CourseRequest extends FormRequest
         $courseId = $this->route('course')?->id;
 
         return [
-            'name' => ['required', 'string', 'max:100', 'unique:courses,name,' . $courseId],
+            'name' => [
+                'required', 'string', 'max:100',
+                Rule::unique('courses', 'name')->ignore($courseId)->whereNull('deleted_at'),
+            ],
+            'code' => [
+                'nullable', 'string', 'max:32',
+                Rule::unique('courses', 'code')->ignore($courseId)->whereNull('deleted_at'),
+            ],
+            'credit' => ['nullable', 'numeric', 'between:0.5,20'],
             'teacher_id' => ['nullable', 'integer', 'exists:users,id'],
             'description' => ['nullable', 'string', 'max:500'],
         ];
@@ -29,6 +38,8 @@ class CourseRequest extends FormRequest
         return [
             'name.required' => '课程名称不能为空',
             'name.unique' => '已经有同名课程了',
+            'code.unique' => '课程代码已被占用',
+            'credit.between' => '学分应在 0.5 到 20 之间',
             'teacher_id.exists' => '选择的授课教师不存在',
         ];
     }
@@ -37,15 +48,15 @@ class CourseRequest extends FormRequest
     public function after(): array
     {
         return [
-            function (Validator $validator) {
+            function ($validator) {
                 $teacherId = $this->input('teacher_id');
-                if (!$teacherId) {
+                if (! $teacherId) {
                     return;
                 }
-                $isTeacher = User::where('id', $teacherId)
+                $isTeacher = \App\Models\User::where('id', $teacherId)
                     ->whereHas('role', fn ($q) => $q->where('slug', 'teacher'))
                     ->exists();
-                if (!$isTeacher) {
+                if (! $isTeacher) {
                     $validator->errors()->add('teacher_id', '所选用户不是教师');
                 }
             },

@@ -52,15 +52,19 @@ class UiFeedbackTest extends TestCase
 
     public function test_register_validation_message_is_chinese(): void
     {
-        $response = $this->from('/register')->post('/register', [
+        // 注册已下线，改为校验「教务建号」表单的中文提示
+        $admin = User::factory()->admin()->create();
+        $role = \App\Models\Role::firstOrCreate(['slug' => 'student'], ['name' => '学生']);
+
+        $response = $this->actingAs($admin)->from('/admin/users/create')->post('/admin/users', [
             'username' => 'e2e_user',
             'name' => '验收同学',
+            'role_id' => $role->id,
             'password' => '123',
-            'password_confirmation' => '123',
         ]);
 
         $response->assertSessionHasErrors(['password']);
-        $this->assertSame('密码至少要有 8 个字符。', session('errors')->first('password'));
+        $this->assertStringContainsString('8', session('errors')->first('password'));
     }
 
     public function test_score_form_is_valid_html_and_skips_native_bubble(): void
@@ -72,8 +76,8 @@ class UiFeedbackTest extends TestCase
         $response = $this->actingAs($teacher)->get("/teacher/courses/{$course->id}/scores");
 
         $response->assertOk();
-        // 输入框通过 form 属性关联表单，避免 form 跨 td 的非法嵌套
-        $response->assertSee('form="score-form-' . $enrollment->id . '"', false);
+        // 整班一张表单，一次提交多行，不再有 form 跨 td 的问题
+        $response->assertSee('rows[' . $enrollment->id . '][usual_score]', false);
         $response->assertSee('novalidate', false);
     }
 

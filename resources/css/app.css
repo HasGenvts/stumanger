@@ -1,9 +1,21 @@
-@import 'tailwindcss';
+/*
+ * Vite + Tailwind 入口。
+ * 只引入 theme / utilities 两层，不加载 preflight，
+ * 避免重置 public/css/glass.css 里既有的视觉体系；
+ * 新页面可以直接用 Tailwind 原子类，老页面继续用 glass.css。
+ */
+@layer theme, base, components, utilities;
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@source '../../resources/views/**/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+    --color-brand-50: #eef6ff;
+    --color-brand-100: #d9ebff;
+    --color-brand-500: #2f7cf6;
+    --color-brand-600: #1f66da;
+    --color-brand-700: #1a52ad;
 }

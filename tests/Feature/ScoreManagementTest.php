@@ -68,7 +68,7 @@ class ScoreManagementTest extends TestCase
             'midterm_score' => 80,
             'lab_score' => 70,
             'final_score' => 60,
-        ])->assertRedirect(route('admin.scores.index'));
+        ])->assertRedirect(route('admin.scores.index', ['course_id' => $course->id]));
 
         // 90*0.2 + 80*0.2 + 70*0.2 + 60*0.4 = 72
         $this->assertEqualsWithDelta(72.0, $enrollment->fresh()->total_score, 0.001);

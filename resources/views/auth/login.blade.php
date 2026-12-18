@@ -33,7 +33,7 @@
         <button class="btn btn-primary" type="submit">登 录</button>
     </form>
 
-    <p class="auth-foot">还没有账号？<a href="{{ route('register') }}">注册学生账号</a></p>
+    <p class="auth-foot">账号由教务统一创建，忘记密码请联系教务重置</p>
 
     <div class="demo-box">
         演示账号（密码统一为 <code>admin</code>）：<br>

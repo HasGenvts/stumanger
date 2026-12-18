@@ -54,10 +54,16 @@ class StudentEnrollmentTest extends TestCase
         $this->actingAs($student)->delete("/student/courses/{$course->id}/unenroll")
             ->assertRedirect();
 
-        $this->assertDatabaseMissing('enrollments', [
+        // 退选改为软退选：记录保留，状态置为 withdrawn
+        $this->assertDatabaseHas('enrollments', [
             'course_id' => $course->id,
             'student_id' => $student->id,
+            'status' => Enrollment::STATUS_WITHDRAWN,
         ]);
+        $this->assertSame(0, Enrollment::where('course_id', $course->id)
+            ->where('student_id', $student->id)
+            ->active()
+            ->count());
     }
 
     public function test_unenroll_without_enrollment_is_harmless(): void
@@ -78,8 +84,8 @@ class StudentEnrollmentTest extends TestCase
         $myCourse = Course::factory()->create(['name' => '我的课程']);
         $otherCourse = Course::factory()->create(['name' => '别人的课程']);
 
-        Enrollment::factory()->create(['course_id' => $myCourse->id, 'student_id' => $me->id]);
-        Enrollment::factory()->create(['course_id' => $otherCourse->id, 'student_id' => $other->id]);
+        Enrollment::factory()->create(['course_id' => $myCourse->id, 'student_id' => $me->id, 'score_status' => 'published']);
+        Enrollment::factory()->create(['course_id' => $otherCourse->id, 'student_id' => $other->id, 'score_status' => 'published']);
 
         $this->actingAs($me)->get('/student/scores')
             ->assertOk()

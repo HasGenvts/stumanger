@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    image: stumanger:latest
+    ports:
+      - "8080:8000"
+    environment:
+      APP_NAME: 学生成绩管理系统
+      APP_KEY: ${APP_KEY:?请先生成 APP_KEY，例如 php artisan key:generate --show}
+      APP_URL: http://localhost:8080
+      APP_ENV: production
+      APP_DEBUG: "false"
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /var/www/html/database/database.sqlite
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+    volumes:
+      - stumanger-db:/var/www/html/database
+      - stumanger-storage:/var/www/html/storage
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8000/health') ? 0 : 1);"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  stumanger-db:
+  stumanger-storage:
