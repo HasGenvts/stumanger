@@ -1,5 +1,7 @@
 # 学生成绩管理系统（Laravel 重构版）
 
+[![CI](https://github.com/HasGenvts/stumanger/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/HasGenvts/stumanger/actions/workflows/ci.yml) [![PHP](https://img.shields.io/badge/PHP-8.4-777bb4)](https://www.php.net/) [![Laravel](https://img.shields.io/badge/Laravel-13-ff2d20)](https://laravel.com/)
+
 原项目是一个 PHP 5 时代的原生项目（`master` 分支），页面与业务逻辑混写、SQL 手工拼接、密码用 `md5(明文+盐)` 存储、没有 CSRF 与权限校验。本分支在**不改变业务语义**的前提下，用现代框架重写，并补齐测试。
 
 ## 技术栈
@@ -237,3 +239,8 @@ tests/                       单元测试与功能测试
 
 - `.github/workflows/ci.yml` 重新回到仓库：push / PR 到 `master` 自动跑 PHP 8.4 + `composer install` + `php artisan test`
 - 之前因 gh CLI token 只有 `repo/read:org/gist`、缺 `workflow` scope 被 GitHub 拒收，已通过 `gh auth refresh -s workflow` 补授权后恢复
+
+**CI 徽章（2026-12-19 补丁 3）**
+
+- 标题下加三个徽章：`CI`（GitHub Actions 实时状态，指向 ci.yml 运行记录）、`PHP 8.4`、`Laravel 13`
+- 徽章图片走 GitHub 的 `badge.svg` 与 shields.io，会随每次 master 的构建结果自动变色（绿 = 通过，红 = 失败）
